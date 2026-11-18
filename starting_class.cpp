@@ -19,6 +19,7 @@ class Input{
     double tolerance;
     int max_iterations;
 
+    void type_checker(Eigen::MatrixXd A)
 }
 
 class Result{
@@ -54,6 +55,9 @@ class Inverse_shifted_power_method(Power_method)
         Eigen::PartialPivLU<Eigen::MatrixXd> lu;
     protected:
         Eigen::VectorXd method_operation(Eigen::VectorXd x);
+
+class QR_method
+
 
 class Output
     public void print(Result r);
