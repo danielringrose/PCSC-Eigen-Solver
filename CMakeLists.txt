@@ -1,7 +1,8 @@
 cmake_minimum_required(VERSION 3.10)
-project(eigen-solver)
+project(EigenvalueSolver)
 
 set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 include(FetchContent)
 
@@ -14,5 +15,5 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(Eigen)
 
-include_directories(${eigen_SOURCE_DIR})
-add_executable(main main.cpp)
+add_subdirectory(src)
+add_subdirectory(test)
