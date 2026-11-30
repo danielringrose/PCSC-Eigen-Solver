@@ -14,6 +14,7 @@ std::pari<Matrix, Matrix> QR_decomposition(const Matrix& A, int matrix_size){
     Matrix R = Matrix::Zero(matrix_size, matrix_size);
     
     Vector a_k(matrix_size, 1);
+    Vector e_k = Vector::Zero(matrix_size);
 
     Vector u_n_core(matrix_size, 1); 
     Vector sum_core(matrix_size, 1);
