@@ -1,6 +1,9 @@
-add_library(PowerMethod PowerMethod.cpp)
+add_library(SolverMethods
+        PowerMethod.cpp)
 
-target_include_directories(PowerMethod PUBLIC
-        ${CMAKE_CURRENT_SOURCE_DIR})
+target_include_directories(SolverMethods
+        PUBLIC
+        ${CMAKE_CURRENT_SOURCE_DIR}
+        ${CMAKE_CURRENT_SOURCE_DIR}/../result)
 
-target_link_libraries(PowerMethod PUBLIC Eigen3::Eigen)
+target_link_libraries(SolverMethods PUBLIC Eigen3::Eigen)

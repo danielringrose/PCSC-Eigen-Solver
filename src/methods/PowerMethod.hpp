@@ -2,18 +2,14 @@
 #define EIGENVALUESOLVER_POWERMETHOD_H
 
 #include <Eigen/Dense>
-
-// using Scalar = std::variant<std::complex<double>, double>;
-// using Vector = std::variant<Eigen::VectorXcd, Eigen::VectorXd>;
-// using Matrix = std::variant<Eigen::MatrixXcd, Eigen::MatrixXd>;
+#include "Result.hpp"
 
 template <typename MatrixType> class PowerMethod {
 public:
-    void solve(
+    Result solve(
         const Eigen::Matrix<MatrixType, Eigen::Dynamic, Eigen::Dynamic>& A,
-        const int max_iter,
-        std::complex<double> &eigval,
-        Eigen::VectorXcd &eigvec
+        int max_iter = 500,
+        double tolerance = 1E-6
         );
 };
 
