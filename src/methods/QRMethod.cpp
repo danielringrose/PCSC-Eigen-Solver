@@ -17,22 +17,34 @@ Result QRMethod<Matrix, Vector>::solve(const Matrix& A,
     Vector r_k(matrix_size);
 
     Matrix A_k = A;
+    bool converged = false;
+    int k;
     QRDecomposition<Matrix, Vector> decomposition;
-    for(int k = 0; k < max_iter; k++){
+    for(k = 0; k < max_iter && !converged; k++){
         auto qr = decomposition.decompose(A_k);
         Q_k = std::move(qr.first);
         R_k = std::move(qr.second);
         A_k = R_k*Q_k;
-
-        for(int i = 0; i < matrix_size; i++){
-            x_k(i) = A_k(i,i).normalized();
-        //r_k = abs(A*x_prev-Rayleigh*x);
-        //x_prev = x_k
-        //if (r_k < TOLERANCE){break;}
+        converged = true;
+        for(int i = 1; i < matrix_size; i++){
+            double scale = std::abs(A_k(i-1,i-1)) + std::abs(A_k(i,i));
+            if(std::abs(A_k(i,i-1)) > TOLERANCE * scale){
+                converged = false;
+                }
+            }
+        }
+    if k = max_iter
+    for(int i = 0; i < matrix_size; i++){
+        x_k(i) = A_k(i,i);
     }
+    if(k = max_iter){QR_Result.solver_status = SolverStatus::Converged;}
+    else{QR_Result.solver_status = SolverStatus::MaxIterations;}
+    
     Result QR_Result;
-    QR_Result.eigval = x_k;
+    QR_Result.eig_val = x_k;
     QR_Result.solver_method = SolverMethod::QR;
+    QR_Result.iteration_count = k;
+    
 
     return QR_Result;
 }
