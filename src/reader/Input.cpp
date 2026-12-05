@@ -3,49 +3,19 @@
 #include <string>
 #include <Eigen/Dense>
 #include <vector>
-
-template <typename Matrix>
-class Input{
-    public:
-    Matrix inputer();
-};
-
-std::vector<std::complex<double>> linereader(std::string line, char DecimalDelim){
-    std::vector<std::complex<double>> row;
-    std::string MatrixEntry;
-    double imag = 0;
-    double real;
-    for(char c: line){
-        
-        if(std::isdigit(c)|| c == DecimalDelim || c == '-' || c == '+'){
-            MatrixEntry +=c;
-        }
-
-        else{
-            if (!MatrixEntry.empty()){
-                std::size_t pos = 0;
-                real = std::stod(MatrixEntry, &pos);
-                if (pos< MatrixEntry.size()){
-                    imag = std::stod(MatrixEntry.substr(pos));
-                }
-                
-                row.push_back({real,imag});
-                MatrixEntry.clear();
-            }
-            }
-        
-        }
-    row.push_back({real,imag});
-    return row;
-    }
+#include <sstream>
+#include "Input.hpp"
+#include "Reader.hpp"
 
 template <typename Matrix>
 Matrix Input<Matrix>::inputer(){
     bool FileNotFound = 1;
-    std::ifstream file;
+    
+    std::string format;
+    std::ifstream SourceFile;
+    std::istringstream SourceCL;
     while(FileNotFound){
         std::cout<<"Input file format(\".txt\", \".csv\", CommandLine(\"CL\")): " << "\n";
-        std::string format;
         std::cin>> format;
         std::string filename;
         
@@ -57,50 +27,36 @@ Matrix Input<Matrix>::inputer(){
                 std::cerr << "File name not recognised"<<"\n";}
             else{
                 std::cout<<"File recognised"<<"\n";
-                file = std::move(candidate);
+                SourceFile = std::move(candidate);
                 FileNotFound = 0;}
         }
-        else if (format == 'CL'){
+        else if (format == "CL"){
+            std::string CLinput;
+            std::cout<<"Input Matrix, (ex: \"[1,2][3+5i,0]\" or \"1 2, 4 3+4i\"): ";
+            std::getline(std::cin >> std::ws, CLinput);
+            SourceCL.str(CLinput);
             FileNotFound = 0;
         }
     }
-    
-    
-
+    Matrix A;
     char DecimalDelim;
     std::cout<<"Choose decimal deliminator \".\",\",\": ";
     std::cin>>DecimalDelim;
-
-    if(format == 'CL'){
-        char MatrixDelim;
+    
+    char MatrixDelim;
+    if(format == "CL"){
         std::cout<<"Choose matrix row deliminator \"\"],\")\": ";
         std::cin>>MatrixDelim;
-    }
+        Reader<Matrix> reader;
+        A = reader.read(SourceCL, DecimalDelim, MatrixDelim);
+        }
+    else{
+        Reader<Matrix> reader;
+        A = reader.read(SourceFile, DecimalDelim, MatrixDelim);
+        }
+    std::cout<<"The read " << A.cols()<< "x"<< A.cols()<< " matrix is:"<< "\n"<< A<<"\n";
 
-    std::vector<std::complex<double>> row;
-    std::string line;
-    int RowNum = 0;
-    int size;
-    Matrix A;
-    while (std::getline(file, line)){
-        row = linereader(line,DecimalDelim);
-        if (RowNum == 0){
-            size = row.size();
-            A.resize(size, size);
-            std::cout << "Matrix resized as"<<size<<"\n";
-        }
-        for (int i = 0; i<size; i++){
-            std::cout<<row[i] << "  ";
-            A(RowNum,i) = row[i];
-        }
-        std::cout<<"\n";
-        RowNum++;
-    }
-    std::cout<<"The read matrix is: "<<"\n"<< A<<"\n";
-    
     char CorrectMatrix = 'n';
-    
-
     while(CorrectMatrix == 'n'){
         std::cout<<"Is this correct? (y,n): ";
         std::cin>>CorrectMatrix;
@@ -112,13 +68,16 @@ Matrix Input<Matrix>::inputer(){
         }
     }
 
-    //solver
-    //chosen eig
+    std::string target;
+    std::cout<<"Desired eigenvalue (\"all\", \"largest\", \"smallest\", k_th(\"1\")): "<<"\n";
+    std::cin>>target;
+    std::cout<<"Choose desired solver (\"QR\", \"Power\", \"Inverse_Power\",)";
+    std::string solver;
+    std::cin>>solver;
 
     return A;
-}    
-
-int main(){
-    auto A = Input<Eigen::MatrixXcd>{}.inputer();
-    return 0;
+    
 }
+extern template class Input<Eigen::MatrixXd>;
+extern template class Input<Eigen::MatrixXcd>;
+
