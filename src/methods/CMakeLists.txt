@@ -1,5 +1,6 @@
 add_library(SolverMethods
-        PowerMethod.cpp)
+        PowerMethod.cpp
+        InvPowerShiftMethod.cpp)
 
 target_include_directories(SolverMethods
         PUBLIC
