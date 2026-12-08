@@ -7,8 +7,8 @@
 #include "Result.hpp"
 
 template <typename MatrixType> class EigenSolver {
-    using Matrix = Eigen::Matrix<MatrixType, Eigen::Dynamic, Eigen::Dynamic>;
 public:
+    using Matrix = Eigen::Matrix<MatrixType, Eigen::Dynamic, Eigen::Dynamic>;
     EigenSolver(int iter, double tol);
     virtual ~EigenSolver();
     virtual Result solve(const Matrix& A) = 0;
@@ -22,6 +22,7 @@ protected:
         SolverMethod solver_method, SolverStatus solver_status,
         int iter, const std::vector<double>& residuals
         );
+    virtual SolverMethod getMethod() = 0;
 };
 
 #endif //EIGENVALUESOLVER_EIGENSOLVER_H
