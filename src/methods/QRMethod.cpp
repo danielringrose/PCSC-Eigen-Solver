@@ -33,14 +33,13 @@ Result QRMethod<Matrix, Vector>::solve(const Matrix& A,
                 }
             }
         }
-    if k = max_iter
     for(int i = 0; i < matrix_size; i++){
         x_k(i) = A_k(i,i);
     }
-    if(k = max_iter){QR_Result.solver_status = SolverStatus::Converged;}
-    else{QR_Result.solver_status = SolverStatus::MaxIterations;}
     
     Result QR_Result;
+    if(k == max_iter){QR_Result.solver_status = SolverStatus::Converged;}
+    else{QR_Result.solver_status = SolverStatus::MaxIterations;}
     QR_Result.eig_val = x_k;
     QR_Result.solver_method = SolverMethod::QR;
     QR_Result.iteration_count = k;
