@@ -29,6 +29,7 @@ MatrixData Reader::read(std::istream& source,char DecimalDelim,char RowDelim){
                             complex = true;
                         }
                         row.push_back({real,imag});
+                        imag = 0;
                         MatrixEntry.clear();
                         }
                     if (RowNum == 0){
@@ -50,11 +51,22 @@ MatrixData Reader::read(std::istream& source,char DecimalDelim,char RowDelim){
                             complex = true;
                         }
                         row.push_back({real,imag});
+                        imag = 0;
                         MatrixEntry.clear();
                         }
                     }
                 }
-            MatrixEntry.clear();
+             if (!MatrixEntry.empty()){
+                std::size_t pos = 0;
+                real = std::stod(MatrixEntry, &pos);
+                if (pos < MatrixEntry.size()){
+                    imag = std::stod(MatrixEntry.substr(pos));
+                    complex = true;
+                }
+                row.push_back({real,imag});
+                imag = 0;
+                MatrixEntry.clear();
+            }
         if (RowNum == 0){
             size = row.size();
             A.resize(size, size);
