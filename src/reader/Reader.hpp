@@ -4,11 +4,15 @@
 #include <istream>
 #include <Eigen/Dense>
 
-template <typename Matrix>
-class Reader{
-    public:
-    Matrix read(std::istream& source,char DecimalDelim,char MatrixDelim);
+
+struct MatrixData {
+    Eigen::MatrixXcd matrix;
+    bool is_complex;
 };
 
-extern template class Reader<Eigen::MatrixXd>;
-extern template class Reader<Eigen::MatrixXcd>;
+class Reader{
+    public:
+    MatrixData read(std::istream& source,char DecimalDelim,char RowDelim);
+};
+
+#endif // READER_H

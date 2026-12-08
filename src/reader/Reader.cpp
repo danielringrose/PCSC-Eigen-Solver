@@ -4,11 +4,11 @@
 #include <vector>
 #include "Reader.hpp"
 
-template <typename Matrix>
-Matrix Reader<Matrix>::read(std::istream& source,char DecimalDelim,char MatrixDelim){
-    Matrix A;
+MatrixData Reader::read(std::istream& source,char DecimalDelim,char RowDelim){
+    Eigen::MatrixXcd A;
     int RowNum = 0;
     int size;
+    bool complex = false;
     std::string line;
     
         while (std::getline(source, line)){
@@ -16,17 +16,17 @@ Matrix Reader<Matrix>::read(std::istream& source,char DecimalDelim,char MatrixDe
             std::string MatrixEntry;
             double imag = 0;
             double real;
-            std::cout<<line;
             for(char c: line){
                 if(std::isdigit(c)|| c == DecimalDelim || c == '-' || c == '+'){
                     MatrixEntry +=c;
                 }
-                else if(c == MatrixDelim){
+                else if(c == RowDelim){
                     if (!MatrixEntry.empty()){
                         std::size_t pos = 0;
                         real = std::stod(MatrixEntry, &pos);
                         if (pos< MatrixEntry.size()){
                             imag = std::stod(MatrixEntry.substr(pos));
+                            complex = true;
                         }
                         row.push_back({real,imag});
                         MatrixEntry.clear();
@@ -47,6 +47,7 @@ Matrix Reader<Matrix>::read(std::istream& source,char DecimalDelim,char MatrixDe
                         real = std::stod(MatrixEntry, &pos);
                         if (pos< MatrixEntry.size()){
                             imag = std::stod(MatrixEntry.substr(pos));
+                            complex = true;
                         }
                         row.push_back({real,imag});
                         MatrixEntry.clear();
@@ -65,9 +66,10 @@ Matrix Reader<Matrix>::read(std::istream& source,char DecimalDelim,char MatrixDe
         }
         RowNum++;
         }
-        return A;
+
+        MatrixData matrix_data{};
+        matrix_data.matrix = A;
+        matrix_data.is_complex = complex;
+        return matrix_data;
         
     }
-
-extern template class Reader<Eigen::MatrixXd>;
-extern template class Reader<Eigen::MatrixXcd>;
