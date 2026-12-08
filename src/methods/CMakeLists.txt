@@ -2,7 +2,9 @@ add_library(SolverMethods
         EigenSolver.cpp
         VectorIterationMethod.cpp
         PowerMethod.cpp
-        InvPowerShiftMethod.cpp)
+        InvPowerShiftMethod.cpp
+        QRMethod.cpp
+        QRDecomposition.cpp)
 
 target_include_directories(SolverMethods
         PUBLIC
