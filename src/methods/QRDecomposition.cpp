@@ -21,7 +21,7 @@ QRDecomposition<MatrixType, VectorType>::decompose(
     VectorType u_k(matrix_size, 1);
 
     for(int k = 0; k < matrix_size; k++){
-        a_k = A.col(k);//kth column of A
+        a_k = A.col(k);
         u_k = a_k;
         for(int i = 0; i<k; i++){
             R(i,k) = Q.col(i).dot(u_k);

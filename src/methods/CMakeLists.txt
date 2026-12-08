@@ -4,7 +4,8 @@ add_library(SolverMethods
         PowerMethod.cpp
         InvPowerShiftMethod.cpp
         QRMethod.cpp
-        QRDecomposition.cpp)
+        QRDecomposition.cpp
+        QRIterationMethod.cpp)
 
 target_include_directories(SolverMethods
         PUBLIC
