@@ -5,20 +5,20 @@
 #include <utility>
 #include "QRDecomposition.hpp"
 
-template <typename Matrix, typename Vector>
-std::pair<Matrix, Matrix> 
-QRDecomposition<Matrix, Vector>::decompose(
-    const Matrix& A){
+template <typename MatrixType, typename VectorType>
+std::pair<MatrixType, MatrixType> 
+QRDecomposition<MatrixType, VectorType>::decompose(
+    const MatrixType& A){
     int matrix_size = A.cols();
-    Matrix Q = Matrix::Zero(matrix_size, matrix_size);
-    Matrix R = Matrix::Zero(matrix_size, matrix_size);
+    MatrixType Q = MatrixType::Zero(matrix_size, matrix_size);
+    MatrixType R = MatrixType::Zero(matrix_size, matrix_size);
     
-    Vector a_k(matrix_size, 1);
-    Vector e_k = Vector::Zero(matrix_size);
+    VectorType a_k(matrix_size, 1);
+    VectorType e_k = VectorType::Zero(matrix_size);
 
-    Vector u_n_core(matrix_size, 1); 
-    Vector sum_core(matrix_size, 1);
-    Vector u_k(matrix_size, 1);
+    VectorType u_n_core(matrix_size, 1); 
+    VectorType sum_core(matrix_size, 1);
+    VectorType u_k(matrix_size, 1);
 
     for(int k = 0; k < matrix_size; k++){
         a_k = A.col(k);//kth column of A

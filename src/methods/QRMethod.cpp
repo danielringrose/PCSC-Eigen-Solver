@@ -6,21 +6,22 @@
 #include "QRDecomposition.hpp"
 #include "QRMethod.hpp"
 
-template <typename Matrix, typename Vector>
-Result QRMethod<Matrix, Vector>::solve(const Matrix& A,
+template <typename MatrixType, typename VectorType>
+Result QRMethod<MatrixType, VectorType>::solve(const MatrixType& A,
         const int max_iter){
     int matrix_size = A.cols();
     double TOLERANCE = 0.001;
-    Matrix Q_k(matrix_size,matrix_size);
-    Matrix R_k(matrix_size, matrix_size);
-    Vector x_k(matrix_size);
-    Vector r_k(matrix_size);
+    MatrixType Q_k(matrix_size,matrix_size);
+    MatrixType R_k(matrix_size, matrix_size);
+    VectorType x_k(matrix_size);
+    VectorType r_k(matrix_size);
 
-    Matrix A_k = A;
+    MatrixType A_k = A;
     bool converged = false;
     int k;
-    QRDecomposition<Matrix, Vector> decomposition;
+    QRDecomposition<MatrixType, VectorType> decomposition;
     for(k = 0; k < max_iter && !converged; k++){
+        
         auto qr = decomposition.decompose(A_k);
         Q_k = std::move(qr.first);
         R_k = std::move(qr.second);

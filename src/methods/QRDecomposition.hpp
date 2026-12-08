@@ -4,11 +4,11 @@
 #include <Eigen/Dense>
 #include <utility>
 
-template <typename Matrix, typename Vector>
+template <typename MatrixType, typename VectorType>
 class QRDecomposition {
 public: 
-std::pair<Matrix, Matrix> decompose(
-    const Matrix& A);
+std::pair<MatrixType, MatrixType> decompose(
+    const MatrixType& A);
 };
 
 extern template class QRDecomposition<Eigen::MatrixXd, Eigen::VectorXd>;

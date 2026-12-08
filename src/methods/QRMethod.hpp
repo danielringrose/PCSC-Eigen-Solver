@@ -4,10 +4,10 @@
 #include <Eigen/Dense>
 #include "Result.hpp"
 
-template <typename Matrix, typename Vector>
+template <typename MatrixType, typename VectorType>
 class QRMethod {
 public: 
-    Result solve(const Matrix& A,
+    Result solve(const MatrixType& A,
         const int max_iter);
     };
 
