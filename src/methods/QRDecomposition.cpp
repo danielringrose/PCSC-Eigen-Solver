@@ -31,7 +31,7 @@ QRDecomposition<Matrix, Vector>::decompose(
         e_k = u_k.normalized();
         Q.col(k) = e_k;
     }
-    return {std::move(Q), std::move{R}};
+    return {std::move(Q), std::move(R)};
 }
 
 template class QRDecomposition<Eigen::MatrixXd, Eigen::VectorXd>;
