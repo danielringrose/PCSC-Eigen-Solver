@@ -1,3 +1,8 @@
+/**
+ * @file Input.cpp
+ * @brief Implementation of Input class
+ */
+
 #include <iostream>
 #include <fstream>
 #include <string>
@@ -8,12 +13,23 @@
 #include "Reader.hpp"
 
 namespace {
+/** 
+ * @brief Key pair for parsing input to the solver method.
+ * @param s command line argument to be parsed.
+ * @return Desired solver method.
+ */
 SolverMethod toSolver(const std::string& s) {
     if (s == "power")   return SolverMethod::Power;
     if (s == "inverse") return SolverMethod::InverseShift;
     if (s == "qr")      return SolverMethod::QR;
     throw std::invalid_argument("Unknown solver: " + s);
     }
+/** 
+ * @brief Key pair for parsing input to the target eigen value.
+ * @param s command line argument to be parsed.
+ * @return Target eigen value.
+ */
+
 Target toTarget(const std::string& s) {
     if (s == "largest")  return Target::Largest;
     if (s == "smallest") return Target::Smallest;
@@ -22,7 +38,9 @@ Target toTarget(const std::string& s) {
     }
 }
 
-
+/**
+ * @return Returns the input data either with both a complex matrix and complex shift, or a real matrix and real shift.
+ */
 InputDataVariant Input::inputer(int argc, char*argv[]){ 
     std::string format;
     std::ifstream SourceFile;

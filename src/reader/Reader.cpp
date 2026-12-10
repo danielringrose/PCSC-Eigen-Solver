@@ -1,8 +1,16 @@
+/**
+ * @file Reader.cpp
+ * @brief Implementation of Reader
+ */
 #include <fstream>
 #include <string>
 #include <Eigen/Dense>
 #include <vector>
 #include "Reader.hpp"
+
+/**
+ * @brief Reads the matrix from the source stream.
+ */
 
 MatrixData Reader::read(std::istream& source,char DecimalDelim,char RowDelim){
     Eigen::MatrixXcd A;

@@ -1,3 +1,7 @@
+/**
+ * @file QRMethod.cpp
+ * @brief Implementation of QRmethod class
+ */
 #include <Eigen/Dense>
 #include "Result.hpp"
 #include "QRMethod.hpp"
@@ -5,6 +9,9 @@
 template <typename MatrixType, typename VectorType>
 QRMethod<MatrixType, VectorType>::QRMethod(int iter, double tol) : QRIterationMethod<MatrixType,VectorType>(iter, tol){};
 
+/**
+ * @brief Returns zero shift
+ */
 template <typename MatrixType, typename VectorType>
 typename MatrixType::Scalar QRMethod<MatrixType,VectorType>::shift(const MatrixType&) const{
     return {};

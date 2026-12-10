@@ -1,3 +1,8 @@
+/**
+ * @file QRDecomposition.cpp
+ * @brief Implementation of QRDecomposition class
+ */
+
 #include <iostream>
 #include <complex>
 #include <variant>
@@ -7,8 +12,7 @@
 
 template <typename MatrixType, typename VectorType>
 std::pair<MatrixType, MatrixType> 
-QRDecomposition<MatrixType, VectorType>::decompose(
-    const MatrixType& A){
+QRDecomposition<MatrixType, VectorType>::decompose(const MatrixType& A){
     int matrix_size = A.cols();
     MatrixType Q = MatrixType::Zero(matrix_size, matrix_size);
     MatrixType R = MatrixType::Zero(matrix_size, matrix_size);

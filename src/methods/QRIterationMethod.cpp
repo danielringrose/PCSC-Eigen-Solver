@@ -1,3 +1,7 @@
+/**
+ * @file QRIterationMethod.cpp
+ * @brief Implementation of QRIteration class
+ */
 #include <Eigen/Dense>
 #include "Result.hpp"
 #include "QRIterationMethod.hpp"
@@ -5,6 +9,13 @@
 
 template <typename MatrixType,typename VectorType>
 QRIterationMethod<MatrixType,VectorType>::QRIterationMethod(int iter, double tol) : EigenSolver<typename MatrixType::Scalar>(iter, tol){}
+
+/**
+ * @brief QR method with subdiagonal convergence check
+ * 
+ * Converge checks each subdiagonal value against the sum of the adjacent
+ * diagonal values scaled by the tolerance.
+ */
 
 template <typename MatrixType, typename VectorType>
 Result QRIterationMethod<MatrixType, VectorType>::solve(const MatrixType& A){
