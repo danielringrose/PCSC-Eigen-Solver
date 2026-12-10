@@ -9,17 +9,8 @@
 int main(int argc, char* argv[])
 {
     Input input;
-    InputDataVariant input_data;
-    if(argc==1){
-        input_data = input.inputer("");
-    }
-    else if(argc==2) {
-        input_data = input.inputer(argv[1]);
-    }
-    else {
-        std::cerr << "Input not recognised, run ./eigensolver or ./eigensovler file.path";
-        return 2;
-    }
+    auto input_data = input.inputer(argc, argv);
+    
     
     Result result_data = std::visit([](const auto& input_data) -> Result {
         using MatrixType = std::decay_t<decltype(input_data.A)>;

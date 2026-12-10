@@ -16,13 +16,14 @@ struct InputData {
     Target target_eigval;
     SolverMethod solver_method;
     Matrix A;
+    //Eigen::VectorXcd shift;
 };
 
 using InputDataVariant = std::variant<InputData<Eigen::MatrixXd>,InputData<Eigen::MatrixXcd>>;
 
 class Input{
     public:
-    InputDataVariant inputer(const std::string& file);
+    InputDataVariant inputer(int argc, char*argv[]);
 };
 
 #endif // INPUT_H
