@@ -71,9 +71,12 @@ MatrixData Reader::read(std::istream& source,char DecimalDelim,char RowDelim){
             size = row.size();
             A.resize(size, size);
             }
+        
+        else{while (row.size() < size){row.push_back(0);}}
+        
         if(!row.empty()){
             for (int i = 0; i<size; i++){
-            A(RowNum,i) = row[i];
+                A(RowNum,i) = row[i];
             }
         }
         RowNum++;
