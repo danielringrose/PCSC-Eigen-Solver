@@ -30,6 +30,8 @@ Result QRIterationMethod<MatrixType, VectorType>::solve(const MatrixType& A){
     bool converged = false;
     int k;
 
+    this->squareCheck(A);
+
     QRDecomposition<MatrixType, VectorType> decomposition;
     for(k = 0; k < this->max_iter && !converged; k++){
         const auto mu = this->shift(A_k);
@@ -41,8 +43,9 @@ Result QRIterationMethod<MatrixType, VectorType>::solve(const MatrixType& A){
         converged = true;
         for(int i = 1; i < matrix_size; i++){
             double scale = std::abs(A_k(i-1,i-1)) + std::abs(A_k(i,i));
-            res_vec.push_back(scale);
-            if(std::abs(A_k(i,i-1)) > this->tolerance * scale){
+            double residual = std::abs(A_k(i,i-1));
+            res_vec.push_back(residual);
+            if(residual > this->tolerance * scale){
                 converged = false;
                 }
             }
@@ -51,17 +54,19 @@ Result QRIterationMethod<MatrixType, VectorType>::solve(const MatrixType& A){
         x_k(i) = A_k(i,i);
     }
     
-    Result QR_Result;
-    //use result thing in eigensolve
-    if(converged){QR_Result.solver_status = SolverStatus::Converged;}
-    else{QR_Result.solver_status = SolverStatus::MaxIterations;}
-    QR_Result.residual_history = res_vec;
-    QR_Result.iteration_count = k;
-    QR_Result.eig_val = x_k;
-    QR_Result.solver_method = SolverMethod::QR;
-    QR_Result.iteration_count = k;
+    
+    
+    SolverStatus solver_status;
+    if (converged) {solver_status = SolverStatus::Converged;}
+    else {solver_status = SolverStatus::MaxIterations;}
 
-    return QR_Result;
+    Eigen::VectorXcd eig_val = x_k.template cast<std::complex<double>>();
+    Eigen::MatrixXcd eig_vec{};
+
+    Result result = this->returnResult(
+        x_k, Eigen::VectorXcd(), this->getMethod(), solver_status, k, res_vec
+        );
+    return result;
 }
 
 template class QRIterationMethod<Eigen::MatrixXd, Eigen::VectorXd>;
