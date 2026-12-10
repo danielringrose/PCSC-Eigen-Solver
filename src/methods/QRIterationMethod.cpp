@@ -25,6 +25,7 @@ Result QRIterationMethod<MatrixType, VectorType>::solve(const MatrixType& A){
     VectorType x_k(matrix_size); 
     MatrixType A_k = A;
     MatrixType I =  MatrixType::Identity(matrix_size,matrix_size);
+    std::vector<double> res_vec;
 
     bool converged = false;
     int k;
@@ -40,6 +41,7 @@ Result QRIterationMethod<MatrixType, VectorType>::solve(const MatrixType& A){
         converged = true;
         for(int i = 1; i < matrix_size; i++){
             double scale = std::abs(A_k(i-1,i-1)) + std::abs(A_k(i,i));
+            res_vec.push_back(scale);
             if(std::abs(A_k(i,i-1)) > this->tolerance * scale){
                 converged = false;
                 }
@@ -50,12 +52,14 @@ Result QRIterationMethod<MatrixType, VectorType>::solve(const MatrixType& A){
     }
     
     Result QR_Result;
+    //use result thing in eigensolve
     if(converged){QR_Result.solver_status = SolverStatus::Converged;}
     else{QR_Result.solver_status = SolverStatus::MaxIterations;}
+    QR_Result.residual_history = res_vec;
+    QR_Result.iteration_count = k;
     QR_Result.eig_val = x_k;
     QR_Result.solver_method = SolverMethod::QR;
     QR_Result.iteration_count = k;
-    
 
     return QR_Result;
 }
