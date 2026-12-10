@@ -23,8 +23,7 @@ Target toTarget(const std::string& s) {
 }
 
 
-InputDataVariant Input::inputer(int argc, char*argv[]){
-
+InputDataVariant Input::inputer(int argc, char*argv[]){ 
     std::string format;
     std::ifstream SourceFile;
     std::istringstream SourceCL;
@@ -34,7 +33,7 @@ InputDataVariant Input::inputer(int argc, char*argv[]){
     Target target;
     int max_iterations = 10000;
     double tolerance = 1e-8;
-    Eigen::VectorXcd shift;
+    std::complex<double> shift;
 
     char DecimalDelim = '.';
     char CorrectMatrix = 'n';
@@ -50,8 +49,8 @@ InputDataVariant Input::inputer(int argc, char*argv[]){
             else if(arg == "--maxit") max_iterations = std::stoi(argv[++i]);
             else if(arg == "--tol") tolerance = std::stod(argv[++i]);
             else if(arg == "--shift") {
-                //std::istringstream ss(value());
-                //if (!(ss >> shift)) throw std::invalid_argument("Bad shift: use format \"1+2i\"");
+                std::istringstream ss(argv[++i]);
+                if (!(ss >> shift)) throw std::invalid_argument("Bad shift: use format \"1+2i\"");
             }
             else if (arg.rfind("--", 0) == 0) throw std::invalid_argument("Unknown option: " + arg);
 
@@ -143,9 +142,10 @@ InputDataVariant Input::inputer(int argc, char*argv[]){
 
 }
 
-            const auto input_data_create = [&](auto matrix) {
+            const auto input_data_create = [&](auto matrix, auto shift) {
                 using Matrix = decltype(matrix);
-                InputData<Matrix> input_data{};
+                using ShiftType = decltype(shift);
+                InputData<Matrix,ShiftType> input_data{};
                 input_data.A = std::move(matrix);
                 if(argc ==1){
                 }
@@ -153,12 +153,13 @@ InputDataVariant Input::inputer(int argc, char*argv[]){
                 input_data.tolerance = tolerance;
                 input_data.target_eigval = target;
                 input_data.solver_method = solver;
+                input_data.shift = shift;
                 return input_data;
             };
             if (matrix_data.is_complex) {
-                return input_data_create(std::move(matrix_data.matrix));
+                return input_data_create(std::move(matrix_data.matrix), shift);
                 }
-            return input_data_create(Eigen::MatrixXd(matrix_data.matrix.real()));
+            return input_data_create(Eigen::MatrixXd(matrix_data.matrix.real()), shift.real());
 }
 
     

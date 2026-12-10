@@ -9,17 +9,17 @@
 
 enum  class Target{Largest, Smallest, All, kth};
 
-template <typename Matrix>
+template <typename Matrix, typename ShiftType>
 struct InputData {
     int max_iterations;
     double tolerance;
     Target target_eigval;
     SolverMethod solver_method;
     Matrix A;
-    //Eigen::VectorXcd shift;
+    ShiftType shift;
 };
 
-using InputDataVariant = std::variant<InputData<Eigen::MatrixXd>,InputData<Eigen::MatrixXcd>>;
+using InputDataVariant = std::variant<InputData<Eigen::MatrixXd, double>,InputData<Eigen::MatrixXcd, std::complex<double>>>;
 
 class Input{
     public:
