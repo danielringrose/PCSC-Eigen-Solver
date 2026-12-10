@@ -1,7 +1,6 @@
 #ifndef EIGENVALUESOLVER_QRMETHOD_H
 #define EIGENVALUESOLVER_QRMETHOD_H
 
-#include <Eigen/Dense>
 #include "Result.hpp"
 #include "QRIterationMethod.hpp"
 

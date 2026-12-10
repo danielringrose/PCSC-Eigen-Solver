@@ -1,7 +1,4 @@
-#include <complex>
 #include <Eigen/Dense>
-#include <utility>
-#include <cmath>
 #include "Result.hpp"
 #include "QRIterationMethod.hpp"
 #include "QRDecomposition.hpp"

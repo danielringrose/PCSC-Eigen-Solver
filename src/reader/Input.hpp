@@ -2,9 +2,6 @@
 #define INPUT_H
 
 
-#include <variant>
-#include <Eigen/Dense>
-#include <string>
 #include "Result.hpp"
 
 enum  class Target{Largest, Smallest, All, kth};

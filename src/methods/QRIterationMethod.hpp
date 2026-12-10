@@ -2,8 +2,6 @@
 #define EIGENVALUESOLVER_QRITERATIONMETHOD_H
 
 #include "EigenSolver.hpp"
-#include <complex>
-#include <Eigen/Dense>
 #include "Result.hpp"
 
 template <typename MatrixType, typename VectorType> 
