@@ -29,13 +29,13 @@ Run:
 
 where args can be:
 
-- filepath - directory path to your matrix. Any format std::ifstream can read works, but no header, scientific notation, commas for decimals, blank rows. Accepts real and complex matrices.
+- filepath - directory path to your matrix. Any format std::ifstream can read works, but no header, no scientific notation, no commas for decimals, no blank lines, no pure imaginary. Accepts real and complex matrices.
 - --target - "largest", "smallest", "all", "closest". Determines which eigenvalues you'd like returned specifically.
 - --maxit - maximum number of iterations while waiting for convergence.
 - --tol - tolerance criterion for convergence.
 - --shift - shift used during the inverse power method with shift (and eventually the deflated qr method with shift). Accepts real and complex shifts.
 - --solver - "power", "inverse", "qr". Allows user to choose which solver they'd like to use specifically out of the implemented options.
-
+Should there but no arguments and just a file path, the default behavior will be to use the QR method to solve for all eigenvalues, using 10000 iteration steps and a tolerance of 1E-8.
 
 ### 2. Interactive Inputs at the Command Line
 
@@ -46,6 +46,7 @@ Running:
 
 with no arguments prompts the user to input the parameters himself. The matrix can either by manually typed in, with a user-specified delimiter, or give the file path. Then, the program prompts for all the other parameters.
 Example:
+
     cmd% ./build/src/eigen_solver                           
     Input format(file path("file"), CommandLine("cl")): cl
     Input Matrix, (ex: "[1,2][3+5i,0]" or "1 2, 4 3+4i"): 1 2+3i, 3.41 4
@@ -69,10 +70,31 @@ The workflow of the program is as follows:
 The workflow is currently being tested as follows:
 
 EigenSolvers - Testing correct results of known matrices, testing lack of convergence on conjugate pairs (power methods), testing proper convergence behavior, testing invalid inputs.
+Input - Parse arguments correctly, read matrices properly agnostically of type, ensures proper formatting of inputs if prompted.
+Reader - Read matrices correctly, real or complex, space or comma separated.
+MakeSolver - Ensure the correct solver object is instantiated with the right parameters, only legal combinations of solver and target allowed
+Output - The correct answer is being output, the writeCsv/Residuals files operate properly.
+SystemTest - Make sure that, when prompted with a command line command, the console output is correct, testing the correctness of the whole pipeline.
+
+
+Every test can be run at once:
+```
+cmake --build build && ctest --test-dir build
+```
+
+## Documentation
+
+Doxygen was used for API documentation. The html page can be accessed by running:
+```
+cmake -S . -B build
+cmake --build build --target doc
+
+open cmake-build-debug/html/index.html
+```
 
 ## TODO, future outlook
 
-- Lacking a debug option at the command line which writes results and residuals to files
-- Implement power method with shift, shifted QR method with deflation. Current class structure are modular enough to allow for simple implementation
+- Lacking a debug option at the command line which writes results and residuals to files. The write methods are present, but further input parsing to be done, and structures need an extra member.
+- Implement power method with shift, shifted QR method with deflation. Current class structure are modular enough to allow for simple implementation of these solvers.
 - Implement choice of "furthest" eigenvalue alongside the shifted power method.
-- Choice of linear solver in the inverse power method that is tailored to the matrix being studied. Current implementation uses Eigen library's `ColPivHouseholderQR` decomposition,, wchich works well generally but optimizations can be made.
+- Choice of linear solver in the inverse power method that is tailored to the matrix being studied. Current implementation uses Eigen library's `ColPivHouseholderQR` decomposition, which works well generally but optimizations can be made.
