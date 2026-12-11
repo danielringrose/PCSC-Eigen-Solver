@@ -29,12 +29,12 @@ Run:
 
 where args can be:
 
-- filepath - directory path to your matrix. Any format std::ifstream can read works, but no header, no scientific notation, no commas for decimals, no blank lines, no pure imaginary. Accepts real and complex matrices.
-- --target - "largest", "smallest", "all", "closest". Determines which eigenvalues you'd like returned specifically.
-- --maxit - maximum number of iterations while waiting for convergence.
-- --tol - tolerance criterion for convergence.
-- --shift - shift used during the inverse power method with shift (and eventually the deflated qr method with shift). Accepts real and complex shifts.
-- --solver - "power", "inverse", "qr". Allows user to choose which solver they'd like to use specifically out of the implemented options.
+- filepath - directory path to your matrix. Any format std::ifstream can read works, but no header, no scientific notation, no commas for decimals, no blank lines, no pure imaginary (e.g. 2i instead of 0 + 2i). Accepts real and complex matrices.
+- --target - "**largest**", "**smallest**", "**all**", "**closest**". Determines which eigenvalues you'd like returned specifically.
+- --maxit - maximum number of iterations while waiting for convergence, must be positive.
+- --tol - tolerance criterion for convergence, must be positive.
+- --shift - shift used during the inverse power method with shift (and eventually the deflated qr method with shift). Accepts real and complex shifts: format real numbers as 1.0, for instance, and complex numbers as (re,im) if z = re + (im)i.
+- --solver - "**power**", "**inverse**", "**qr**". Allows user to choose which solver they'd like to use specifically out of the implemented options.
 Should there but no arguments and just a file path, the default behavior will be to use the QR method to solve for all eigenvalues, using 10000 iteration steps and a tolerance of 1E-8.
 
 ### 2. Interactive Inputs at the Command Line
@@ -81,11 +81,12 @@ Output - The correct answer is being output, the writeCsv/Residuals files operat
 
 SystemTest - Make sure that, when prompted with a command line command, the console output is correct, testing the correctness of the whole pipeline.
 
-
 Every test can be run at once:
 ```
 cmake --build build && ctest --test-dir build
 ```
+
+Disclosure: LLMs were used to generate most of the tests, as the main goal was to be able to correctly evaluate the solver. A number of tests in EigenSolvers were hand-written.
 
 ## Documentation
 
