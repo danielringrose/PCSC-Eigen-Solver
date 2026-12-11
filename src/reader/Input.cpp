@@ -50,11 +50,11 @@ InputDataVariant Input::inputer(int argc, char*argv[]){
     std::istringstream SourceCL;
     MatrixData matrix_data;
     std::ifstream file;
-    SolverMethod solver;
-    Target target;
+    SolverMethod solver = SolverMethod::QR;
+    Target target = Target::All;
     int max_iterations = 10000;
     double tolerance = 1e-8;
-    std::complex<double> shift;
+    std::complex<double> shift = 0;
 
     char DecimalDelim = '.';
     char CorrectMatrix = 'n';
@@ -63,7 +63,9 @@ InputDataVariant Input::inputer(int argc, char*argv[]){
 
         for (int i = 1; i<argc;i++){
             std::string arg = argv[i];
-            if (i + 1 >= argc && argc!=2)
+            bool takes_value = (arg == "--solver" || arg == "--target" || arg == "--maxit"
+                                || arg == "--tol" || arg == "--shift");
+            if (takes_value && i + 1 >= argc)
                 throw std::invalid_argument("Missing value for " + arg);
             if(arg == "--solver") solver  = toSolver(argv[++i]);
             else if(arg == "--target") target = toTarget(argv[++i]);
@@ -71,7 +73,8 @@ InputDataVariant Input::inputer(int argc, char*argv[]){
             else if(arg == "--tol") tolerance = std::stod(argv[++i]);
             else if(arg == "--shift") {
                 std::istringstream ss(argv[++i]);
-                if (!(ss >> shift)) throw std::invalid_argument("Bad shift: use format \"1+2i\"");
+                if (!(ss >> shift) || !(ss >> std::ws).eof())
+                 throw std::invalid_argument("Bad shift: use a real number like 1.0 or format complex numbers as (re,im) for \"re+(im)i\".");
             }
             else if (arg.rfind("--", 0) == 0) throw std::invalid_argument("Unknown option: " + arg);
 
@@ -88,6 +91,9 @@ InputDataVariant Input::inputer(int argc, char*argv[]){
                         throw std::invalid_argument(std::string("File ") + arg + " not recognised");} 
                 }
             }
+            if (target == Target::Closest && shift == 0.0)
+            std::cerr << "Warning: shift is 0, so the closest eigenvalue to 0 "
+                         "(smallest in absolute value) is computed.\n";
         }
 
     else if (argc == 1){
@@ -182,8 +188,3 @@ InputDataVariant Input::inputer(int argc, char*argv[]){
                 }
             return input_data_create(Eigen::MatrixXd(matrix_data.matrix.real()), shift.real());
 }
-
-    
-
-
-
