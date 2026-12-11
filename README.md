@@ -45,6 +45,12 @@ Running:
 ```
 
 with no arguments prompts the user to input the parameters himself. The matrix can either by manually typed in, with a user-specified delimiter, or give the file path. Then, the program prompts for all the other parameters.
+Example:
+    cmd% ./build/src/eigen_solver                           
+    Input format(file path("file"), CommandLine("cl")): cl
+    Input Matrix, (ex: "[1,2][3+5i,0]" or "1 2, 4 3+4i"): 1 2+3i, 3.41 4
+    Choose decimal deliminator ".",",": .
+    ... 
 
 ## Features and Tests
 
