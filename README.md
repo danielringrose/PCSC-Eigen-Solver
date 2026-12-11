@@ -1,0 +1,72 @@
+# Implementation of numerical methods for eigenvalue computation.
+
+### Authors:
+Daniel Ringrose
+
+Nicolas Karmolinski
+
+## Compilation Instructions
+
+In the root of the project directory (```PCSC-Eigen-Solver/```) run:
+
+```
+cmake -S . -B build
+cmake --build build
+```
+
+This creates the main executable under ```PCSC-Eigen-Solver/build/eigen_solver```, as well as various test executables in ```PCSC-Eigen-Solver/test```.
+
+## Typical Program Execution and Usage
+
+The program can be run in two ways:
+
+### 1. Pass all information at the command line
+
+Run:
+```
+./build/src/eigen_solver <args>
+```
+
+where args can be:
+
+- filepath - directory path to your matrix. Any format std::ifstream can read works, but no header, scientific notation, commas for decimals, blank rows. Accepts real and complex matrices.
+- --target - "largest", "smallest", "all", "closest". Determines which eigenvalues you'd like returned specifically.
+- --maxit - maximum number of iterations while waiting for convergence.
+- --tol - tolerance criterion for convergence.
+- --shift - shift used during the inverse power method with shift (and eventually the deflated qr method with shift). Accepts real and complex shifts.
+- --solver - "power", "inverse", "qr". Allows user to choose which solver they'd like to use specifically out of the implemented options.
+
+
+### 2. Interactive Inputs at the Command Line
+
+Running:
+```
+./build/src/eigen_solver
+```
+
+with no arguments prompts the user to input the parameters himself. The matrix can either by manually typed in, with a user-specified delimiter, or give the file path. Then, the program prompts for all the other parameters.
+
+## Features and Tests
+
+Implemented:
+- The power method
+- The inverse power method with a shift
+- The QR method for symmetric matrices
+
+The workflow of the program is as follows:
+
+1. Command line arguments are entered and stored in an `InputData` object.
+2. From the inputs, an appropriate `EigenSolver` object is instantiated using `makeSolver()`.
+3. `EigenSolver.solve()` runs the relevant eigenvalue-finding algorithm and returns a `Result` object with the eigenvalue(s), eigenvector(s), convergence state, and residuals.
+4. An output function prints the eigenvalues to the console.
+
+The workflow is currently being tested as follows:
+
+EigenSolvers - Testing correct results of known matrices, testing lack of convergence on conjugate pairs (power methods), testing proper convergence behavior, testing invalid inputs.
+
+## TODO, future outlook
+
+- Lacking a debug option at the command line which writes results and residuals to files
+- Implement power method with shift, shifted QR method with deflation. Current class structure are modular enough to allow for simple implementation
+- Implement choice of "furthest" eigenvalue alongside the shifted power method.
+- Choice of linear solver in the inverse power method that is tailored to the matrix being studied. Current implementation uses Eigen library's `ColPivHouseholderQR` decomposition,, wchich works well generally but optimizations can be made.
