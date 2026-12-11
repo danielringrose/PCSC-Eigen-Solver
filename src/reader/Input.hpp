@@ -20,10 +20,10 @@ enum  class Target{Largest, Smallest, All, Closest};
 
 template <typename Matrix, typename ShiftType>
 struct InputData {
-    int max_iterations;
-    double tolerance;
-    Target target_eigval;
-    SolverMethod solver_method;
+    int max_iterations = 500;
+    double tolerance = 1E-6;
+    Target target_eigval = Target::All;
+    SolverMethod solver_method = SolverMethod::QR;
     Matrix A; 
     ShiftType shift; /// Shift value for Inverse Power Shift solver or future implementation of shifted QR. 
 };
