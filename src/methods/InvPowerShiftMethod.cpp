@@ -41,6 +41,7 @@ InvPowerShiftMethod<MatrixType, ShiftType>::shiftMatrix(const Matrix &A) {
 template<typename MatrixType, typename ShiftType>
 void InvPowerShiftMethod<MatrixType, ShiftType>::generateSolver(const MatrixScalar& A_shifted) {
     lin_solver.compute(A_shifted);
+    if (!lin_solver.isInvertible()) {throw std::invalid_argument("Inputted shift is already an eigenvalue.");};
 }
 
 template class InvPowerShiftMethod<std::complex<double>, std::complex<double>>;
