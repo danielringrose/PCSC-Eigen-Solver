@@ -1,3 +1,8 @@
+/**
+ * @file VectorIterationMethod.cpp
+ * @brief Implementation of the common while loop used by the vector-iteration solvers.
+ */
+
 #include "VectorIterationMethod.hpp"
 #include <Eigen/Dense>
 #include <vector>

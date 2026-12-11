@@ -15,6 +15,7 @@
 namespace {
 /** 
  * @brief Key pair for parsing input to the solver method.
+ *
  * @param s command line argument to be parsed.
  * @return Desired solver method.
  */
@@ -26,6 +27,7 @@ SolverMethod toSolver(const std::string& s) {
     }
 /** 
  * @brief Key pair for parsing input to the target eigen value.
+ *
  * @param s command line argument to be parsed.
  * @return Target eigen value.
  */

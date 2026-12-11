@@ -1,6 +1,6 @@
 /**
  * @file QRDecomposition.cpp
- * @brief Implementation of QRDecomposition class
+ * @brief Implementation of QRDecomposition object
  */
 
 #include <iostream>

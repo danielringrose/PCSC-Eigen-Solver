@@ -1,6 +1,6 @@
 /**
  * @file QRMethod.cpp
- * @brief Implementation of QRmethod class
+ * @brief Implementation of the unshifted QR solver class methods.
  */
 #include <Eigen/Dense>
 #include "Result.hpp"
@@ -9,9 +9,7 @@
 template <typename MatrixType, typename VectorType>
 QRMethod<MatrixType, VectorType>::QRMethod(int iter, double tol) : QRIterationMethod<MatrixType,VectorType>(iter, tol){};
 
-/**
- * @brief Returns zero shift
- */
+// Unshifted QR: shift is always zero.
 template <typename MatrixType, typename VectorType>
 typename MatrixType::Scalar QRMethod<MatrixType,VectorType>::shift(const MatrixType&) const{
     return {};

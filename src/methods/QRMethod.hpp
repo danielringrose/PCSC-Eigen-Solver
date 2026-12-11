@@ -1,6 +1,6 @@
 /**
- * @file QRMethod
- * @brief Declaration of standard QRMethod
+ * @file QRMethod.hpp
+ * @brief Unshifted QR iteration: repeatedly factor @f$ A_k = Q_k R_k @f$ and set @f$ A_{k+1} = R_k Q_k @f$.
  */
 #ifndef EIGENVALUESOLVER_QRMETHOD_H
 #define EIGENVALUESOLVER_QRMETHOD_H
@@ -8,15 +8,12 @@
 #include "Result.hpp"
 #include "QRIterationMethod.hpp"
 
-/**
- * @brief child of QRIterationMethod to solve standard QR method.
- */
-
 template <typename MatrixType, typename VectorType>
 class QRMethod : public QRIterationMethod<MatrixType, VectorType> {
 public: 
     /** 
-     * @brief Runs standard QRIterationmethod with no shift
+     * @brief Constructs standard unshifted QRIterationmethod solver.
+     *
      * @param iter maximum iterations for algorithm.
      * @param tol tolerance for subdiagonal convergence check.
      */
@@ -26,13 +23,17 @@ protected:
     using Scalar = typename MatrixType::Scalar;
 
     /**
-     * @brief Applies zero shift to QR iteration method.
-     * @param A for future shift methods that are based on A_k.
+     * @brief Shift used at each QR step; always zero for the unshifted method.
+
+     * @param A Current iterate A_k (unused).
+     * @return Zero.
      */
     Scalar shift(const MatrixType& A) const override;
 
     /**
-     * @brief Gets the method from Eigensolver.cpp
+     * @brief Identifies the utilized eigenvalue solver.
+     *
+     * @returns SolverMethod::QR
      */
     SolverMethod getMethod() override;
 };

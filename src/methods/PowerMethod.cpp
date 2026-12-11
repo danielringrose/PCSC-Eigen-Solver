@@ -1,3 +1,8 @@
+/**
+ * @file PowerMethod.cpp
+ * @brief Implementation of the power iteration solver methods.
+ */
+
 #include "PowerMethod.hpp"
 #include "Result.hpp"
 #include <complex>

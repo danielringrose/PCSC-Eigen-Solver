@@ -1,3 +1,8 @@
+/**
+ * @file EigenSolver.cpp
+ * @brief Implementation of the eigenvalue solver methods.
+ */
+
 #include "EigenSolver.hpp"
 #include <stdexcept>
 #include <cmath>
@@ -24,6 +29,7 @@ void EigenSolver<MatrixType>::squareCheck(const Matrix &A) {
 template<typename MatrixType>
 bool EigenSolver<MatrixType>::convergeCheck(double residual, std::complex<double> mu) {
     double EPSILON23 = std::pow(std::numeric_limits<double>::epsilon(), 2.0/3.0);
+    // machine limit allows not to divide by zero when calculating relative residual
     double abs_rel = residual / std::max(EPSILON23, std::abs(mu));
     return abs_rel < tolerance;
 }

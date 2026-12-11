@@ -8,15 +8,12 @@
 #include <Eigen/Dense>
 #include <utility>
 
-/**
- * @brief Creates a QR decomposition
- */
-
 template <typename MatrixType, typename VectorType>
 class QRDecomposition {
 public: 
     /**
      * @brief Decomposes the matrix.
+     * 
      * @param A matrix to be decomposed.
      * @return pair of an orthogonal matrix Q and upper triangular matrix R.
      */

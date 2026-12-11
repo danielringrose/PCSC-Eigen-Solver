@@ -38,6 +38,7 @@ class Input{
 
     /**
      * @brief Parses direct command line input or prompt input. Calls reader to read the input matrix.
+     *
      * @param argc used to choose between full command line input and prompt input.
      * @param argv parsed as inputs for full command line input.
      * @return the input data, either as real or complex for the matrix and shift.
