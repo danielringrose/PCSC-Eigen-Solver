@@ -15,10 +15,31 @@
 MatrixData Reader::read(std::istream& source,char DecimalDelim,char RowDelim){
     Eigen::MatrixXcd A;
     int RowNum = 0;
-    int size;
+    int size = 0;
     bool complex = false;
     std::string line;
-    
+
+    auto storeRow = [&](std::vector<std::complex<double>>& row) {
+        if (row.empty()) {return;}
+        if (RowNum == 0) {
+            size = row.size();
+            A.resize(size, size);
+        }
+        if (static_cast<int>(row.size()) != size) {
+            throw std::invalid_argument("Row " + std::to_string(RowNum + 1) + " has "
+                + std::to_string(row.size()) + " entries, expected " + std::to_string(size) + ".");
+        }
+        if (RowNum >= size) {
+            throw std::invalid_argument("Matrix has more rows than columns (" + std::to_string(size)
+                + "), it must be square.");
+        }
+        for (int i = 0; i < size; i++) {
+            A(RowNum, i) = row[i];
+        }
+        row.clear();
+        RowNum++;
+    };
+
         while (std::getline(source, line)){
             std::vector<std::complex<double>> row;
             std::string MatrixEntry;
@@ -40,15 +61,7 @@ MatrixData Reader::read(std::istream& source,char DecimalDelim,char RowDelim){
                         imag = 0;
                         MatrixEntry.clear();
                         }
-                    if (RowNum == 0){
-                        size = row.size();
-                        A.resize(size, size);
-                        }
-                    for (int i = 0; i<size; i++){
-                        A(RowNum,i) = row[i];
-                        }
-                    row.clear();
-                    RowNum++;
+                    storeRow(row);
                     }
                 else{
                     if (!MatrixEntry.empty()){
@@ -75,24 +88,17 @@ MatrixData Reader::read(std::istream& source,char DecimalDelim,char RowDelim){
                 imag = 0;
                 MatrixEntry.clear();
             }
-        if (RowNum == 0){
-            size = row.size();
-            A.resize(size, size);
-            }
-        
-        else{while (row.size() < size){row.push_back(0);}}
-        
-        if(!row.empty()){
-            for (int i = 0; i<size; i++){
-                A(RowNum,i) = row[i];
-            }
+        storeRow(row);
         }
-        RowNum++;
+
+        if (RowNum != size) {
+            throw std::invalid_argument("Matrix has " + std::to_string(RowNum) + " rows and "
+                + std::to_string(size) + " columns, it must be square.");
         }
 
         MatrixData matrix_data{};
         matrix_data.matrix = A;
         matrix_data.is_complex = complex;
         return matrix_data;
-        
+
     }
