@@ -5,40 +5,21 @@
 #include "QRMethod.hpp"
 #include "PowerMethod.hpp"
 #include "InvPowerShiftMethod.hpp"
+#include "MakeSolver.hpp"
+#include "Output.hpp"
 
 int main(int argc, char* argv[])
 {
     Input input;
     auto input_data = input.inputer(argc, argv);
-    
-    
-    Result result_data = std::visit([](const auto& input_data) -> Result {
-        using MatrixType = std::decay_t<decltype(input_data.A)>;
-        using VectorType = Eigen::Matrix<typename MatrixType::Scalar, Eigen::Dynamic, 1>;
-        using Scalar = typename MatrixType::Scalar;
-        if(input_data.solver_method == SolverMethod::QR){
-            QRMethod<MatrixType, VectorType> method(input_data.max_iterations, input_data.tolerance);
-            return method.solve(input_data.A);
-        }
-        else if(input_data.solver_method == SolverMethod::Power){
-            PowerMethod<Scalar> method(input_data.max_iterations, input_data.tolerance);
-            return method.solve(input_data.A);
-        }
-        else if(input_data.solver_method == SolverMethod::InverseShift){
-            InvPowerShiftMethod<Scalar, Scalar> method(input_data.max_iterations, input_data.tolerance);
-            return method.solve(input_data.A);
-        }
 
+    std::visit([](const auto& input_data) {
+        auto solver = makeSolver(input_data);
+        Result result = solver->solve(input_data.A);
+        output::printResult(input_data, result);
     }, input_data);
     
-    
-    
-    std::cout<<result_data.eig_val;
-    
     return 0;
-
-
-    
 }
 
 
