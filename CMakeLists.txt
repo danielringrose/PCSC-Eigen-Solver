@@ -21,6 +21,7 @@ FetchContent_Declare(
         GIT_TAG v1.18.0
 )
 FetchContent_MakeAvailable(googletest)
+enable_testing()
 
 add_subdirectory(src)
 add_subdirectory(test)

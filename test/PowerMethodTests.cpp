@@ -1,4 +1,3 @@
-
 #include <gtest/gtest.h>
 #include <Eigen/Dense>
 #include <complex>
@@ -7,34 +6,28 @@
 
 TEST(PowerMethodTest, PositiveDominantEigenvalue)
 {
-    PowerMethod<double> pm;
+    PowerMethod<double> pm(1000, 1E-10);
 
     Eigen::Matrix2d A;
     A << 4,  2,
         -1,  1;
 
-    std::complex<double> eigval;
-    Eigen::VectorXcd eigvec;
+    Result result = pm.solve(A);
 
-    pm.solve(A, 1000, eigval, eigvec);
-
-    EXPECT_NEAR(std::abs(eigval - std::complex<double>(3.0, 0.0)),
+    EXPECT_NEAR(std::abs(result.eig_val(0) - std::complex<double>(3.0, 0.0)),
                 0.0, 1e-6);
 }
 
 TEST(PowerMethodTest, NegativeDominantEigenvalue)
 {
-    PowerMethod<double> pm;
+    PowerMethod<double> pm(1000, 1E-10);
 
     Eigen::Matrix2d A;
     A << 2,  0,
          0, -3;
 
-    std::complex<double> eigval;
-    Eigen::VectorXcd eigvec;
+    Result result = pm.solve(A);
 
-    pm.solve(A, 1000, eigval, eigvec);
-
-    EXPECT_NEAR(std::abs(eigval - std::complex<double>(-3.0, 0.0)),
+    EXPECT_NEAR(std::abs(result.eig_val(0) - std::complex<double>(-3.0, 0.0)),
                 0.0, 1e-6);
 }
