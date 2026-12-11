@@ -9,6 +9,7 @@
 #include <Eigen/Dense>
 #include <vector>
 #include <sstream>
+#include <variant>
 #include "Input.hpp"
 #include "Reader.hpp"
 
