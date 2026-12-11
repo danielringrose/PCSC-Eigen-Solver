@@ -6,6 +6,7 @@
 #include "Result.hpp"
 #include "QRIterationMethod.hpp"
 #include "QRDecomposition.hpp"
+#include <algorithm>
 
 template <typename MatrixType,typename VectorType>
 QRIterationMethod<MatrixType,VectorType>::QRIterationMethod(int iter, double tol) : EigenSolver<typename MatrixType::Scalar>(iter, tol){}
@@ -41,14 +42,17 @@ Result QRIterationMethod<MatrixType, VectorType>::solve(const MatrixType& A){
         R_k = std::move(qr.second);
         A_k = R_k*Q_k + I*mu;
         converged = true;
+        std::vector<double> res_vec_i;
+
         for(int i = 1; i < matrix_size; i++){
             double scale = std::abs(A_k(i-1,i-1)) + std::abs(A_k(i,i));
             double residual = std::abs(A_k(i,i-1));
-            res_vec.push_back(residual);
+            res_vec_i.push_back(residual);
             if(residual > this->tolerance * scale){
                 converged = false;
                 }
             }
+            res_vec.push_back(*std::max_element(res_vec_i.begin(), res_vec_i.end()));
         }
     for(int i = 0; i < matrix_size; i++){
         x_k(i) = A_k(i,i);
