@@ -25,3 +25,12 @@ enable_testing()
 
 add_subdirectory(src)
 add_subdirectory(test)
+
+find_package(Doxygen)
+if(DOXYGEN_FOUND)
+    doxygen_add_docs(doc
+        ${PROJECT_SOURCE_DIR}/src
+        COMMENT "Generating API documentation with Doxygen")
+else()
+    message(STATUS "Doxygen not found: 'doc' target not available")
+endif()
