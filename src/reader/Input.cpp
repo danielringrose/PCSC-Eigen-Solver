@@ -87,7 +87,9 @@ InputDataVariant Input::inputer(int argc, char*argv[]){
                         SourceFile = std::move(candidate);
                         Reader reader;
                         matrix_data = reader.read(SourceFile, DecimalDelim, '\0');
-                        std::cout<<matrix_data.matrix;}
+                        std::cout<<matrix_data.matrix;
+                        std::cout << std::endl;
+                    }
                     else{
                         throw std::invalid_argument(std::string("File ") + arg + " not recognised");} 
                 }
