@@ -4,3 +4,4 @@
 # Build files
 cmake-build-*/
 build/
+src/main_skeleton.cpp

@@ -12,7 +12,7 @@
  * @brief Target eigen value(s) to be solved for.
  */
 
-enum  class Target{Largest, Smallest, All, kth};
+enum  class Target{Largest, Smallest, All, Closest};
 
 /**
  * @brief input data variables necessary for solvers

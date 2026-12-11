@@ -34,6 +34,7 @@ Target toTarget(const std::string& s) {
     if (s == "largest")  return Target::Largest;
     if (s == "smallest") return Target::Smallest;
     if (s == "all")      return Target::All;
+    if (s == "closest")  return Target::Closest;
     throw std::invalid_argument("Unknown target: " + s);
     }
 }
@@ -87,7 +88,7 @@ InputDataVariant Input::inputer(int argc, char*argv[]){
             }
         }
 
-    if (argc == 1){
+    else if (argc == 1){
         while(CorrectMatrix == 'n'){
             bool FileNotFound = 1;
 
@@ -139,12 +140,12 @@ InputDataVariant Input::inputer(int argc, char*argv[]){
             std::string solver_string;
             std::string target_string;
 
-            std::cout<<"Desired eigenvalue (\"all\", \"largest\", \"smallest\", k_th(\"1\")): "<<"\n";
+            std::cout<<"Desired eigenvalue (\"all\", \"largest\", \"smallest\", closest(\"1\")): "<<"\n";
             std::cin>>target_string;
             if(target_string == "all"){target = Target::All;}
             else if(target_string == "largest"){target = Target::Largest;}
             else if(target_string == "smallest"){target = Target::Smallest;}
-            else if(target_string == "k_th"){target = Target::kth;}
+            else if(target_string == "closest"){target = Target::Closest;}
             
             std::cout<<"Choose desired solver (\"QR\", \"Power\", \"InverseShift\")";
             std::cin>>solver_string;
@@ -158,7 +159,7 @@ InputDataVariant Input::inputer(int argc, char*argv[]){
             std::cout<<"Choose tolerance (\"0.00001\", \"1e-8\")";
             std::cin>>tolerance;
 
-}
+} else {throw std::invalid_argument("Please at least input a matrix or path to matrix file.");}
 
             const auto input_data_create = [&](auto matrix, auto shift) {
                 using Matrix = decltype(matrix);
