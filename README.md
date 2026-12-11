@@ -70,10 +70,15 @@ The workflow of the program is as follows:
 The workflow is currently being tested as follows:
 
 EigenSolvers - Testing correct results of known matrices, testing lack of convergence on conjugate pairs (power methods), testing proper convergence behavior, testing invalid inputs.
+
 Input - Parse arguments correctly, read matrices properly agnostically of type, ensures proper formatting of inputs if prompted.
+
 Reader - Read matrices correctly, real or complex, space or comma separated.
+
 MakeSolver - Ensure the correct solver object is instantiated with the right parameters, only legal combinations of solver and target allowed
+
 Output - The correct answer is being output, the writeCsv/Residuals files operate properly.
+
 SystemTest - Make sure that, when prompted with a command line command, the console output is correct, testing the correctness of the whole pipeline.
 
 
