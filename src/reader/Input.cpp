@@ -175,7 +175,7 @@ InputDataVariant Input::inputer(int argc, char*argv[]){
                 input_data.shift = shift;
                 return input_data;
             };
-            if (matrix_data.is_complex) {
+            if (matrix_data.is_complex || shift.imag()) {
                 return input_data_create(std::move(matrix_data.matrix), shift);
                 }
             return input_data_create(Eigen::MatrixXd(matrix_data.matrix.real()), shift.real());
