@@ -61,7 +61,6 @@ InputDataVariant Input::inputer(int argc, char*argv[]){
 
         for (int i = 1; i<argc;i++){
             std::string arg = argv[i];
-            if (i + 1 >= argc && argc!=1)
             if (i + 1 >= argc && argc!=2)
                 throw std::invalid_argument("Missing value for " + arg);
             if(arg == "--solver") solver  = toSolver(argv[++i]);
