@@ -19,5 +19,6 @@ target_link_libraries(qr_method_test PRIVATE GTest::gtest_main SolverMethods Rea
 
 gtest_discover_tests(system_test)
 gtest_discover_tests(power_method_test)
+gtest_discover_tests(inv_power_shift_method_test)
 gtest_discover_tests(qr_decomposition_test)
 gtest_discover_tests(qr_method_test)
